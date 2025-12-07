@@ -7,12 +7,12 @@ def get_input(file_name):
     return file_list
 
 def evaluate_row(row):
-    final = 0
     if row[-1] == '*':
         final = 1
         for elem in row[:-1]:
             final *= int(elem)
     else:
+        final = 0
         for elem in row[:-1]:  
             final += int(elem)
 
@@ -31,5 +31,4 @@ def play_game(file_list):
     return total_solution
 
 if __name__ == "__main__":
-    #print("Solution: ", play_game(get_input("test_input.txt")))
     print("Solution: ", play_game(get_input("input.txt")))
