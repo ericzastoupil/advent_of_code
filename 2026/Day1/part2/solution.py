@@ -8,19 +8,12 @@ def get_input(file_name):
 
 def play_game(file_list):
     counts = {}
-    three_highest = [0, 0, 0]
 
     for id in file_list:
         counts[id] = counts.get(id, 0) + 1
 
-    print("Counts: ", counts)
-
-    three_lowest = sorted(counts, key=counts.get, reverse=False)[:3]
-
-    print("Three lowest: ", three_lowest)
-
     result = 1
-    for num in three_lowest:
+    for num in sorted(counts, key=counts.get, reverse=False)[:3]:
         result *= num
     return result        
 
